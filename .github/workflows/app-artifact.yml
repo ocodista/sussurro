@@ -1,0 +1,21 @@
+name: App artifact
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+jobs:
+  build-app:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Sussurro.app
+        run: scripts/build-app.sh
+      - name: Zip app
+        run: ditto -c -k --keepParent dist/Sussurro.app dist/Sussurro-macos-arm64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sussurro-macos-arm64
+          path: dist/Sussurro-macos-arm64.zip
+          retention-days: 30
