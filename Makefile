@@ -8,13 +8,16 @@ USER_APP := $(HOME)/Applications/$(APP_BUNDLE)
 
 .DEFAULT_GOAL := help
 
-.PHONY: help build install remove clean
+MODEL ?= turbo
+
+.PHONY: help build install model remove clean
 
 help:
 	@printf 'Usage: make <target>\n\n'
 	@printf 'Targets:\n'
 	@printf '  build    Build %s into dist/ with bundled whisper.cpp\n' '$(APP_BUNDLE)'
 	@printf '  install  Build and install %s into /Applications or ~/Applications\n' '$(APP_BUNDLE)'
+	@printf '  model    Download a Whisper model (MODEL=turbo|small|base, default turbo)\n'
 	@printf '  remove   Quit and remove installed/built %s bundles; keep app data\n' '$(APP_BUNDLE)'
 	@printf '  clean    Remove local build artifacts\n'
 
@@ -23,6 +26,9 @@ build:
 
 install:
 	@scripts/install-app.sh
+
+model:
+	@scripts/download-model.sh $(MODEL)
 
 remove:
 	@osascript -e 'tell application "$(APP_NAME)" to quit' >/dev/null 2>&1 || true

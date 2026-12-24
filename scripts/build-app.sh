@@ -44,6 +44,10 @@ fi
 if compgen -G "$APP_MODELS/*.bin" >/dev/null; then
   mkdir -p "$RESOURCES/Models"
   cp -fL "$APP_MODELS"/*.bin "$RESOURCES/Models/"
+else
+  echo "Note: no model in $APP_MODELS, so this build has no bundled Whisper model." >&2
+  echo "      Download one with: make model   (or: make model MODEL=small)" >&2
+  echo "      Or pick a .bin in Sussurro Settings. Models in ~/Library/Application Support/Sussurro/Models are found automatically." >&2
 fi
 
 cat > "$CONTENTS/Info.plist" <<PLIST
