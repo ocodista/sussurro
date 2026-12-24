@@ -58,7 +58,14 @@ scripts/run.sh
 
 Open **Sussurro → Settings…** or click the gear button. The **Local readiness & privacy** card checks microphone, system-audio, model, local whisper.cpp, and bundled MCP availability, with recovery buttons for each failure. The check reads permission states and file availability only—it never opens recordings or transcripts.
 
-Sussurro ships with bundled [`whisper.cpp`](https://github.com/ggml-org/whisper.cpp) and the recommended GGML Whisper model, so Homebrew is not required for transcription.
+Sussurro bundles [`whisper.cpp`](https://github.com/ggml-org/whisper.cpp), so Homebrew is not required for transcription. A source build does not include a model unless you put a `.bin` in `Models/` before building. Download one once with:
+
+```bash
+make model            # large-v3-turbo q5_0, ~550 MB, best accuracy
+make model MODEL=small  # ~470 MB, faster
+```
+
+Models go to `~/Library/Application Support/Sussurro/Models/` and are picked up automatically.
 
 Advanced users can override the bundled CLI/model paths or download alternate models from Settings.
 
@@ -82,7 +89,7 @@ Meeting mode records the microphone as **Person A** and local system audio as **
 - meeting mode that captures microphone + system audio locally and labels a two-person call as Person A/Person B
 - SQLite-backed audio and transcript history for reviewing and retrying failed or long transcriptions
 - local transcription through bundled `whisper.cpp`
-- bundled recommended Whisper model, with optional model download and path overrides
+- optional bundled Whisper model, in-app model download, and path overrides
 - transcription status, duration, and language display
 - clipboard copy and diagnostic command logs
 
@@ -125,7 +132,7 @@ The proof drives real MCP stdio requests against a known fake-Whisper fixture an
 
 ## Models
 
-Bundled default model: [`ggml-large-v3-turbo-q5_0.bin`](https://huggingface.co/ggerganov/whisper.cpp/blob/main/ggml-large-v3-turbo-q5_0.bin).
+Recommended model (bundled only if present in `Models/` at build time): [`ggml-large-v3-turbo-q5_0.bin`](https://huggingface.co/ggerganov/whisper.cpp/blob/main/ggml-large-v3-turbo-q5_0.bin).
 
 Model source: [`ggerganov/whisper.cpp` on Hugging Face](https://huggingface.co/ggerganov/whisper.cpp).
 
