@@ -30,6 +30,7 @@ cp "$ROOT/.build/$CONFIG/sussurro-mcp" "$MACOS/sussurro-mcp"
 chmod +x "$MACOS/sussurro-mcp"
 cp "$APP_RESOURCES/Sussurro.icns" "$RESOURCES/Sussurro.icns"
 cp "$APP_RESOURCES/sussurro-logo.png" "$RESOURCES/sussurro-logo.png"
+cp -R "$ROOT/.build/$CONFIG/${APP_NAME}_SussurroApp.bundle" "$RESOURCES/"
 if [[ -x "$WHISPER_ARTIFACTS/whisper-cli" ]]; then
   cp -fL "$WHISPER_ARTIFACTS/whisper-cli" "$MACOS/whisper-cli"
   chmod +x "$MACOS/whisper-cli"

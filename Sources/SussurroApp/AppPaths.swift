@@ -110,11 +110,9 @@ struct AppPaths {
             directories.append(resourceURL.appendingPathComponent("Models", isDirectory: true))
         }
 
-        #if SWIFT_PACKAGE
-        if let moduleResourceURL = Bundle.module.resourceURL {
+        if let moduleResourceURL = packageResourceURL {
             directories.append(moduleResourceURL.appendingPathComponent("Models", isDirectory: true))
         }
-        #endif
 
         directories.append(URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
             .appendingPathComponent("Models", isDirectory: true))
@@ -137,11 +135,9 @@ struct AppPaths {
             candidates.append(resourceURL.appendingPathComponent("whisper-cli"))
         }
 
-        #if SWIFT_PACKAGE
-        if let moduleResourceURL = Bundle.module.resourceURL {
+        if let moduleResourceURL = packageResourceURL {
             candidates.append(moduleResourceURL.appendingPathComponent("whisper-cli"))
         }
-        #endif
 
         candidates.append(URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
             .appendingPathComponent(".build/sussurro-whisper/artifacts/whisper-cli"))
@@ -158,13 +154,22 @@ struct AppPaths {
 
         candidates.append(executableURL.deletingLastPathComponent().appendingPathComponent("resources", isDirectory: true))
 
-        #if SWIFT_PACKAGE
-        if let moduleResourceURL = Bundle.module.resourceURL {
+        if let moduleResourceURL = packageResourceURL {
             candidates.append(moduleResourceURL.appendingPathComponent("Whisper", isDirectory: true))
         }
-        #endif
 
         return uniqueURLs(candidates)
+    }
+
+    private static var packageResourceURL: URL? {
+        let bundleName = "Sussurro_SussurroApp.bundle"
+        let bases = [Bundle.main.resourceURL, Bundle.main.bundleURL].compactMap { $0 }
+        for base in bases {
+            if let bundle = Bundle(url: base.appendingPathComponent(bundleName, isDirectory: true)) {
+                return bundle.resourceURL
+            }
+        }
+        return nil
     }
 
     private static func uniqueURLs(_ urls: [URL]) -> [URL] {
