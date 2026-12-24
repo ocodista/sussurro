@@ -14,6 +14,23 @@ jobs:
         run: scripts/build-app.sh
       - name: Zip app
         run: ditto -c -k --keepParent dist/Sussurro.app dist/Sussurro-macos-arm64.zip
+      - name: Launch smoke test from unzipped copy
+        run: |
+          mv .build .build-hidden
+          smoke="$RUNNER_TEMP/smoke"
+          mkdir -p "$smoke"
+          ditto -x -k dist/Sussurro-macos-arm64.zip "$smoke"
+          codesign --verify --strict "$smoke/Sussurro.app"
+          "$smoke/Sussurro.app/Contents/MacOS/Sussurro" > "$smoke/launch.log" 2>&1 &
+          pid=$!
+          sleep 15
+          if ! kill -0 "$pid" 2>/dev/null; then
+            cat "$smoke/launch.log"
+            echo "Sussurro exited during launch" >&2
+            exit 1
+          fi
+          kill "$pid"
+          mv .build-hidden .build
       - uses: actions/upload-artifact@v4
         with:
           name: Sussurro-macos-arm64
